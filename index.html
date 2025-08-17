@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlackJack</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <!-- Title -->
+    <h1 style="text-align: center; font-size: 40px">BlackJack</h1>
+
+    <br /><br /><br />
+
+    <!-- Budget Display -->
+    <h2>Budget: ₹<span id="bet_amount">2500</span></h2>
+    <h2>Add Amount To Your Bet: ₹<span id="bet_amount">0</span></h2>
+
+    <div class="checkers-container">
+      <button class="checkers">
+        <img src="./checker-1.png" />
+      </button>
+      <button class="checkers">
+        <img src="./checker-10.png" />
+      </button>
+      <button class="checkers">
+        <img src="./checker-100.png" />
+      </button>
+      <button class="checkers">
+        <img src="./checker-500.png" />
+      </button>
+    </div>
+
+    <br /><br /><br />
+
+    <!-- Game Buttons -->
+    <div class="game-buttons-container">
+      <button class="game-buttons start">Start</button>
+      <button class="game-buttons quit">Quit</button>
+      <button class="game-buttons hit" disabled>Hit</button>
+      <button class="game-buttons stand" disabled>Stand</button>
+    </div>
+
+    <br /><br /><br />
+
+    <!-- User vs Computer Cards -->
+    <div class="user-vs-comp">
+      <div class="player-area">
+        <h3>You</h3>
+        <div class="score" id="user-score">Score: 0</div>
+        <br />
+        <div class="card-stack" id="user-stack"></div>
+      </div>
+      <div class="player-area">
+        <h3>Computer</h3>
+        <div class="score" id="computer-score">Score: 0</div>
+        <br />
+        <div class="card-stack" id="comp-stack"></div>
+      </div>
+    </div>
+
+    <br /><br /><br />
+
+    <!-- Popup HTML -->
+    <div id="blackjack-popup-overlay"></div>
+    <div id="blackjack-popup">
+      <button id="blackjack-popup-close">&times;</button>
+      <h2>How Does Blackjack Work?</h2>
+      <p>
+        <strong>Blackjack</strong> is played between one or more players and a
+        dealer.<br />
+        The goal is to have your card total as close to <b>21</b> as possible
+        without going over ("busting").<br />
+        Number cards count as their value, face cards as 10, and aces as 1 or
+        11.<br />
+        Each player is dealt 2 cards and can choose to <b>Hit</b> (take another
+        card) or <b>Stand</b> (keep their hand).<br />
+        The dealer must hit until they have at least 17.<br />
+        Whoever is closer to 21 (without busting) wins!
+      </p>
+    </div>
+
+    <script>
+      window.addEventListener("DOMContentLoaded", function () {
+        const overlay = document.getElementById("blackjack-popup-overlay");
+        const popup = document.getElementById("blackjack-popup");
+
+        // Show the popup and overlay
+        overlay.style.display = "block";
+        popup.style.display = "block";
+
+        // Close button handler
+        document.getElementById("blackjack-popup-close").onclick = function () {
+          overlay.style.display = "none";
+          popup.style.display = "none";
+        };
+
+        // Optional: clicking outside popup closes it
+        overlay.onclick = function () {
+          overlay.style.display = "none";
+          popup.style.display = "none";
+        };
+      });
+    </script>
+  </body>
+</html>

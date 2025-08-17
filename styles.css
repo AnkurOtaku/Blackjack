@@ -1,0 +1,163 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+button{
+  cursor: pointer;
+}
+
+body{
+  padding: 50px;
+  color: white;
+  background: url(./green.jpg) no-repeat fixed center;
+}
+
+.checkers-container{
+  display: flex;
+  column-gap: 20px;
+}
+
+.checkers{
+  background-color: transparent;
+  border: none;
+}
+
+.hit_or_stand {
+  display: flex;
+  place-content: center;
+  align-items: center;
+  column-gap: 20px;
+}
+
+.hit {
+  cursor: pointer;
+}
+
+.card-stack {
+  position: relative;
+  width: auto; /* allow to expand width as needed */
+  height: 200px;
+  display: flex;
+  align-items: flex-end; /* cards align to bottom */
+}
+
+.card-back {
+  position: relative; /* remove absolute positioning */
+  height: 200px;
+  margin-left: -40px; /* overlap cards */
+  transition: transform 0.3s ease;
+  cursor: default;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  border-radius: 8px;
+  user-select: none;
+}
+
+/* Don't give margin-left on the first card in the stack */
+.card-stack img:first-child.card-back {
+  margin-left: 0;
+}
+
+/* Slight rotation for nice fan effect */
+.card-stack img.card-back:nth-child(1) {
+  transform: rotate(-10deg);
+  z-index: 3;
+}
+.card-stack img.card-back:nth-child(2) {
+  transform: rotate(0deg);
+  z-index: 2;
+}
+.card-stack img.card-back:nth-child(3) {
+  transform: rotate(10deg);
+  z-index: 1;
+}
+.card-stack img.card-back:nth-child(n+4) {
+  transform: rotate(0deg);
+  z-index: 0;
+  margin-left: -30px; /* slightly tighter overlap for more cards */
+}
+
+.user-vs-comp{
+  display: flex;
+  place-content: center;
+  align-items: center;
+  column-gap: 120px;
+}
+
+.card1 { transform: rotate(0deg); }
+.card2 { transform: rotate(10deg); }
+.card3 { transform: rotate(20deg); }
+
+.game-buttons-container{
+  display: flex;
+  place-content: center;
+  column-gap: 20px;
+}
+
+.game-buttons{
+  border-radius: 20px;
+  background-color: grey;
+  color: whitesmoke;
+  padding: 15px 25px;
+  font-size: larger;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.score{
+  font-size: 30px;
+}
+
+@media screen and (max-width: 600px) {
+  .card-stack {
+    height: 120px;
+  }
+  .card-back {
+    height: 120px;
+    margin-left: -25px;
+  }
+  .card-stack img:first-child.card-back {
+    margin-left: 0;
+  }
+  .checkers img{
+    height: 50px;
+  }
+}
+
+#blackjack-popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+}
+
+#blackjack-popup {
+  display: none;
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: #222;
+  max-width: 90vw;
+  width: 350px;
+  padding: 24px 18px 16px 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+  z-index: 1000;
+  font-family: Arial, sans-serif;
+  animation: popup-fade-in 0.5s;
+}
+#blackjack-popup h2 { margin-top: 0; }
+#blackjack-popup-close {
+  position: absolute;
+  top: 10px; right: 14px;
+  font-size: 1.3em;
+  background: none; border: none; color: #666; cursor: pointer;
+}
+/* Animation for popup */
+@keyframes popup-fade-in {
+  from { transform: translate(-50%, -70%) scale(0.9); opacity: 0; }
+  to   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
